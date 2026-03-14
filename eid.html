@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Eid Wish | Combined Edition</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;600;700&family=Montserrat:wght@400;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark-bg: #050505;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            font-family: 'Montserrat', 'Hind Siliguri', sans-serif;
+            overflow: hidden;
+        }
+
+        .bangla { font-family: 'Hind Siliguri', sans-serif; }
+        
+        /* Premium Background Glow */
+        .glow {
+            position: fixed;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        /* Floating Moon Animation */
+        .moon {
+            position: absolute;
+            top: 8%; right: 10%;
+            font-size: 4rem;
+            filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.5));
+            animation: float 5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(5deg); }
+            50% { transform: translateY(-25px) rotate(-5deg); }
+        }
+
+        /* Twinkling Stars */
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        /* Letter Box / Envelope Animation */
+        .envelope-container {
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .envelope-container:hover { transform: scale(1.1) rotate(2deg); }
+
+        .letter-card {
+            display: none;
+            background: rgba(20, 20, 22, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Salami Button Effects */
+        .salami-btn {
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        .salami-btn:hover {
+            background: var(--gold);
+            color: black;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+
+        #salamiModal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 100;
+            align-items: center; justify-content: center;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-6">
+
+    <div class="glow top-0 left-0"></div>
+    <div class="glow bottom-0 right-0"></div>
+    <div id="stars-container"></div>
+    <div class="moon">🌙</div>
+
+    <main class="max-w-md w-full text-center z-10">
+        
+        <div id="welcome-screen">
+            <h2 class="text-sm tracking-[0.5em] uppercase opacity-60 mb-4 font-bold">Exclusive Greeting</h2>
+            <h1 class="text-6xl md:text-7xl font-black mb-12 italic" style="font-family: 'Playfair Display'; color: var(--gold);">Eid Mubarak</h1>
+            
+            <div onclick="openLetter()" class="envelope-container inline-block">
+                <div class="text-9xl filter drop-shadow-lg">✉️</div>
+                <p class="bangla mt-6 text-xl text-yellow-100 font-light tracking-wide animate-pulse">চিঠিটি দেখতে ক্লিক করো!</p>
+            </div>
+        </div>
+
+        <div id="letter-content" class="letter-card p-10 rounded-[2rem] space-y-8">
+            <div class="text-4xl">✨</div>
+            <h3 class="bangla text-3xl font-bold premium-text text-yellow-500">প্রিয় বন্ধু,</h3>
+            <p class="bangla text-xl text-gray-300 leading-relaxed">
+                রমজানের শেষে খুশির চাঁদ উঠেছে। তোমার জীবনে এই ঈদ বয়ে আনুক অনাবিল আনন্দ আর শান্তি। পরিবার পরিজন নিয়ে তোমার দিনটি কাটুক উৎসবে।
+            </p>
+            
+            <div class="pt-6">
+                <button onclick="showSalami()" class="salami-btn bangla px-12 py-4 rounded-full text-xl font-black">
+                    সালামি নাও 🧧
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <div id="salamiModal">
+        <div class="bg-[#0f0f0f] p-10 rounded-[2.5rem] border-2 border-yellow-600/30 max-w-sm w-full mx-4 shadow-2xl">
+            <h2 class="bangla text-3xl font-bold mb-8 text-yellow-500">কত সালামি চাই? 😉</h2>
+            <div class="grid gap-4">
+                <button onclick="claim('১০০০')" class="salami-btn bangla p-4 rounded-2xl font-bold text-lg">১০০০ টাকা 💵</button>
+                <button onclick="claim('৫০০')" class="salami-btn bangla p-4 rounded-2xl font-bold text-lg">৫০০ টাকা 💵</button>
+                <button onclick="claim('২০০')" class="salami-btn bangla p-4 rounded-2xl font-bold text-lg">২০০ টাকা 💵</button>
+            </div>
+            <p class="mt-8 text-gray-500 text-xs uppercase tracking-widest">Select to claim your gift</p>
+        </div>
+    </div>
+
+    <audio id="eidSong" loop>
+        <source src="http://googleusercontent.com/file_content/0" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Generate Dynamic Stars
+        const starBox = document.getElementById('stars-container');
+        for (let i = 0; i < 70; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = (Math.random() * 3) + 'px';
+            star.style.width = size;
+            star.style.height = size;
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.setProperty('--duration', (Math.random() * 3 + 1.5) + 's');
+            starBox.appendChild(star);
+        }
+
+        function openLetter() {
+            // Hide welcome, show letter
+            document.getElementById('welcome-screen').style.display = 'none';
+            document.getElementById('letter-content').style.display = 'block';
+            
+            // Play your uploaded song
+            const audio = document.getElementById('eidSong');
+            audio.play().catch(err => console.log("Auto-play requires interaction."));
+        }
+
+        function showSalami() {
+            document.getElementById('salamiModal').style.display = 'flex';
+        }
+
+        function claim(amount) {
+            alert("ঈদ মোবারক! তুমি " + amount + " টাকা সালামি পেয়েছ! স্ক্রিনশট নিয়ে পাঠিয়ে দাও। 🌙");
+            document.getElementById('salamiModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
